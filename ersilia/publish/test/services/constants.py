@@ -27,7 +27,6 @@ class Options(Enum):
     DEEP_INPUT = "deep_input.csv"
     DEEP_OUTPUT = "deep_output.csv"
     OUTPUT_CSV = "result.csv"
-    BATCH_OUTPUT_CSV = "batch_output.csv"
     ASYNC_OUTPUT_CSV = "async.csv"
     EXAMPLE_CSV = "example.csv"
     INPUT_CSV = "input.csv"

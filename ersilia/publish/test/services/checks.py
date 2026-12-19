@@ -1453,12 +1453,15 @@ class CheckService:
             writer.writerow(header)
             writer.writerow(row)
 
-    def _find_row_for_input(self, rows, molecule, input_column):
-        if input_column is not None:
-            for row in rows:
-                if row.get(input_column) == molecule:
-                    return row
-        return None
+    def _find_rows_for_input(self, rows, molecule, input_column):
+        if input_column is None:
+            return []
+        molecule = molecule.strip()
+        return [
+            row
+            for row in rows
+            if (row.get(input_column) or "").strip() == molecule
+        ]
 
     def _output_cells_match(self, value1, value2):
         if value1 is None:
@@ -1529,43 +1532,55 @@ class CheckService:
             ]
         sample_rows = data_rows[: min(Options.NUM_SAMPLES.value, len(data_rows))]
 
-        batch_output = Options.BATCH_OUTPUT_CSV.value
-        if os.path.exists(batch_output):
-            os.remove(batch_output)
-        try:
-            run_model(inputs=input_path, output=batch_output, batch=100)
-        except Exception as e:
-            return [
-                (
-                    Checks.BATCH_INDEPENDENCE.value,
-                    f"Batch run failed: {e}",
-                    str(STATUS_CONFIGS.FAILED),
-                )
-            ]
-        if not os.path.exists(batch_output):
-            return [
-                (
-                    Checks.BATCH_INDEPENDENCE.value,
-                    "Output file not generated for the mixed batch run",
-                    str(STATUS_CONFIGS.FAILED),
-                )
-            ]
-        with open(batch_output, newline="") as f:
-            reader = csv.DictReader(f)
-            batch_fieldnames = reader.fieldnames or []
-            batch_rows = [row for row in reader]
-        input_column = (
-            "input"
-            if "input" in batch_fieldnames
-            else "smiles"
-            if "smiles" in batch_fieldnames
-            else None
-        )
-        ignored_columns = {"key", "input"}
-        output_columns = [c for c in batch_fieldnames if c not in ignored_columns]
-
         mismatches = []
         with tempfile.TemporaryDirectory() as tmp_dir:
+            batch_output = os.path.join(tmp_dir, "batch_output.csv")
+            try:
+                run_model(inputs=input_path, output=batch_output, batch=100)
+            except Exception as e:
+                return [
+                    (
+                        Checks.BATCH_INDEPENDENCE.value,
+                        f"Batch run failed: {e}",
+                        str(STATUS_CONFIGS.FAILED),
+                    )
+                ]
+            if not os.path.exists(batch_output):
+                return [
+                    (
+                        Checks.BATCH_INDEPENDENCE.value,
+                        "Output file not generated for the mixed batch run",
+                        str(STATUS_CONFIGS.FAILED),
+                    )
+                ]
+            with open(batch_output, newline="") as f:
+                reader = csv.DictReader(f)
+                batch_fieldnames = reader.fieldnames or []
+                batch_rows = [row for row in reader]
+            input_column = (
+                "input"
+                if "input" in batch_fieldnames
+                else "smiles"
+                if "smiles" in batch_fieldnames
+                else None
+            )
+            if input_column is None:
+                return [
+                    (
+                        Checks.BATCH_INDEPENDENCE.value,
+                        "Output file has no 'input' or 'smiles' column to match molecules",
+                        str(STATUS_CONFIGS.FAILED),
+                    )
+                ]
+            ignored_columns = {"key", "input", "smiles", input_column}
+            if header:
+                ignored_columns.add(header[0].strip())
+            output_columns = [
+                column
+                for column in batch_fieldnames
+                if column is not None and column not in ignored_columns
+            ]
+
             for idx, sample_row in enumerate(sample_rows):
                 molecule = sample_row[0]
                 solo_input = os.path.join(tmp_dir, f"solo_input_{idx}.csv")
@@ -1581,28 +1596,52 @@ class CheckService:
                     continue
                 with open(solo_output, newline="") as f:
                     reader = csv.DictReader(f)
+                    solo_fieldnames = reader.fieldnames or []
                     solo_rows = [row for row in reader]
-                solo_row = self._find_row_for_input(solo_rows, molecule, input_column)
-                if solo_row is None and solo_rows:
-                    solo_row = solo_rows[0]
-                batch_row = self._find_row_for_input(batch_rows, molecule, input_column)
-                if batch_row is None and idx < len(batch_rows):
-                    batch_row = batch_rows[idx]
-                if solo_row is None or batch_row is None:
-                    mismatches.append(f"{molecule}: missing output row")
+                if set(solo_fieldnames) != set(batch_fieldnames):
+                    mismatches.append(
+                        f"{molecule}: output columns differ between solo and batch run"
+                    )
+                    continue
+                solo_matches = self._find_rows_for_input(
+                    solo_rows, molecule, input_column
+                )
+                if not solo_matches and len(solo_rows) == 1:
+                    solo_matches = solo_rows
+                if not solo_matches:
+                    mismatches.append(f"{molecule}: missing output row for solo run")
+                    continue
+                batch_matches = self._find_rows_for_input(
+                    batch_rows, molecule, input_column
+                )
+                if not batch_matches:
+                    mismatches.append(f"{molecule}: missing output row for batch run")
                     continue
                 columns = list(output_columns)
-                for column in solo_row.keys():
-                    if column not in ignored_columns and column not in columns:
-                        columns.append(column)
-                for column in columns:
-                    if not self._output_cells_match(
-                        solo_row.get(column), batch_row.get(column)
+                for column in solo_fieldnames:
+                    if (
+                        column is not None
+                        and column not in ignored_columns
+                        and column not in columns
                     ):
-                        mismatches.append(
-                            f"{molecule} column '{column}': solo={solo_row.get(column)!r} batch={batch_row.get(column)!r}"
-                        )
+                        columns.append(column)
+                solo_row = solo_matches[0]
+                mismatch = None
+                for batch_row in batch_matches:
+                    for column in columns:
+                        if not self._output_cells_match(
+                            solo_row.get(column), batch_row.get(column)
+                        ):
+                            mismatch = (
+                                f"{molecule} column '{column}': "
+                                f"solo={solo_row.get(column)!r} "
+                                f"batch={batch_row.get(column)!r}"
+                            )
+                            break
+                    if mismatch:
                         break
+                if mismatch:
+                    mismatches.append(mismatch)
 
         if mismatches:
             self.logger.error("Model predictions change with the batch")
