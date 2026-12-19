@@ -1,0 +1,29 @@
+ersilia.hub.fetch.register package
+==================================
+
+Submodules
+----------
+
+ersilia.hub.fetch.register.register module
+------------------------------------------
+
+.. automodule:: ersilia.hub.fetch.register.register
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+ersilia.hub.fetch.register.standard\_example module
+---------------------------------------------------
+
+.. automodule:: ersilia.hub.fetch.register.standard_example
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: ersilia.hub.fetch.register
+   :members:
+   :show-inheritance:
+   :undoc-members:

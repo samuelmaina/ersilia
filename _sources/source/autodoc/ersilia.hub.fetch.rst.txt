@@ -8,7 +8,9 @@ Subpackages
    :maxdepth: 4
 
    ersilia.hub.fetch.actions
+   ersilia.hub.fetch.lazy_fetchers
    ersilia.hub.fetch.pack
+   ersilia.hub.fetch.register
 
 Submodules
 ----------
@@ -18,13 +20,21 @@ ersilia.hub.fetch.fetch module
 
 .. automodule:: ersilia.hub.fetch.fetch
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
+
+ersilia.hub.fetch.fetch\_fastapi module
+---------------------------------------
+
+.. automodule:: ersilia.hub.fetch.fetch_fastapi
+   :members:
+   :show-inheritance:
+   :undoc-members:
 
 Module contents
 ---------------
 
 .. automodule:: ersilia.hub.fetch
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

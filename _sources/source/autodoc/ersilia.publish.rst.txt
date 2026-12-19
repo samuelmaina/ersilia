@@ -1,6 +1,14 @@
 ersilia.publish package
 =======================
 
+Subpackages
+-----------
+
+.. toctree::
+   :maxdepth: 4
+
+   ersilia.publish.test
+
 Submodules
 ----------
 
@@ -9,77 +17,37 @@ ersilia.publish.deploy module
 
 .. automodule:: ersilia.publish.deploy
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 ersilia.publish.dockerhub module
 --------------------------------
 
 .. automodule:: ersilia.publish.dockerhub
    :members:
-   :undoc-members:
    :show-inheritance:
-
-ersilia.publish.lake module
----------------------------
-
-.. automodule:: ersilia.publish.lake
-   :members:
    :undoc-members:
-   :show-inheritance:
-
-ersilia.publish.metadata module
--------------------------------
-
-.. automodule:: ersilia.publish.metadata
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-ersilia.publish.publish module
-------------------------------
-
-.. automodule:: ersilia.publish.publish
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-ersilia.publish.rebase module
------------------------------
-
-.. automodule:: ersilia.publish.rebase
-   :members:
-   :undoc-members:
-   :show-inheritance:
 
 ersilia.publish.s3 module
 -------------------------
 
 .. automodule:: ersilia.publish.s3
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 ersilia.publish.store module
 ----------------------------
 
 .. automodule:: ersilia.publish.store
    :members:
-   :undoc-members:
    :show-inheritance:
-
-ersilia.publish.test module
----------------------------
-
-.. automodule:: ersilia.publish.test
-   :members:
    :undoc-members:
-   :show-inheritance:
 
 Module contents
 ---------------
 
 .. automodule:: ersilia.publish
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

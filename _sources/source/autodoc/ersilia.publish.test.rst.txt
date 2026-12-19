@@ -1,0 +1,37 @@
+ersilia.publish.test package
+============================
+
+Subpackages
+-----------
+
+.. toctree::
+   :maxdepth: 4
+
+   ersilia.publish.test.services
+
+Submodules
+----------
+
+ersilia.publish.test.noxfile module
+-----------------------------------
+
+.. automodule:: ersilia.publish.test.noxfile
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+ersilia.publish.test.test module
+--------------------------------
+
+.. automodule:: ersilia.publish.test.test
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: ersilia.publish.test
+   :members:
+   :show-inheritance:
+   :undoc-members:

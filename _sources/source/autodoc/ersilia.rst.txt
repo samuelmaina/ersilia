@@ -7,6 +7,7 @@ Subpackages
 .. toctree::
    :maxdepth: 4
 
+   ersilia.api
    ersilia.app
    ersilia.auth
    ersilia.cli
@@ -14,10 +15,11 @@ Subpackages
    ersilia.db
    ersilia.hub
    ersilia.io
-   ersilia.lake
    ersilia.publish
    ersilia.serve
    ersilia.setup
+   ersilia.store
+   ersilia.tools
    ersilia.utils
 
 Submodules
@@ -28,13 +30,13 @@ ersilia.default module
 
 .. automodule:: ersilia.default
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Module contents
 ---------------
 
 .. automodule:: ersilia
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:

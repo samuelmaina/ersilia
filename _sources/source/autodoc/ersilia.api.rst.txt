@@ -1,0 +1,21 @@
+ersilia.api package
+===================
+
+Submodules
+----------
+
+ersilia.api.create\_api module
+------------------------------
+
+.. automodule:: ersilia.api.create_api
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: ersilia.api
+   :members:
+   :show-inheritance:
+   :undoc-members:

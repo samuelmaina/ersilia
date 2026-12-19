@@ -1,0 +1,1183 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="ersilia.tools package" href="ersilia.tools.html"><link rel="prev" title="ersilia.setup.utils package" href="ersilia.setup.utils.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>ersilia.store package - Ersilia documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Ersilia  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">Ersilia  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python-api.html">Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../package.html">Package reference</a><input aria-label="Toggle navigation of Package reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="ersilia.html">ersilia package</a><input aria-label="Toggle navigation of ersilia package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ersilia.api.html">ersilia.api package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.app.html">ersilia.app package</a><input aria-label="Toggle navigation of ersilia.app package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.app.fastapi.html">ersilia.app.fastapi package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.app.streamlit.html">ersilia.app.streamlit package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ersilia.auth.html">ersilia.auth package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.cli.html">ersilia.cli package</a><input aria-label="Toggle navigation of ersilia.cli package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="ersilia.cli.commands.html">ersilia.cli.commands package</a><input aria-label="Toggle navigation of ersilia.cli.commands package" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="ersilia.cli.commands.utils.html">ersilia.cli.commands.utils package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ersilia.core.html">ersilia.core package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.db.html">ersilia.db package</a><input aria-label="Toggle navigation of ersilia.db package" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.db.disk.html">ersilia.db.disk package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.db.environments.html">ersilia.db.environments package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.db.hubdata.html">ersilia.db.hubdata package</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.hub.html">ersilia.hub package</a><input aria-label="Toggle navigation of ersilia.hub package" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.hub.bundle.html">ersilia.hub.bundle package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.hub.content.html">ersilia.hub.content package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.hub.delete.html">ersilia.hub.delete package</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="ersilia.hub.fetch.html">ersilia.hub.fetch package</a><input aria-label="Toggle navigation of ersilia.hub.fetch package" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="ersilia.hub.fetch.actions.html">ersilia.hub.fetch.actions package</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ersilia.hub.fetch.lazy_fetchers.html">ersilia.hub.fetch.lazy_fetchers package</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="ersilia.hub.fetch.pack.html">ersilia.hub.fetch.pack package</a><input aria-label="Toggle navigation of ersilia.hub.fetch.pack package" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="ersilia.hub.fetch.pack.bentoml_pack.html">ersilia.hub.fetch.pack.bentoml_pack package</a></li>
+<li class="toctree-l6"><a class="reference internal" href="ersilia.hub.fetch.pack.fastapi_pack.html">ersilia.hub.fetch.pack.fastapi_pack package</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="ersilia.hub.fetch.register.html">ersilia.hub.fetch.register package</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.hub.pull.html">ersilia.hub.pull package</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.io.html">ersilia.io package</a><input aria-label="Toggle navigation of ersilia.io package" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.io.readers.html">ersilia.io.readers package</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="ersilia.io.types.html">ersilia.io.types package</a><input aria-label="Toggle navigation of ersilia.io.types package" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="ersilia.io.types.examples.html">ersilia.io.types.examples package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.publish.html">ersilia.publish package</a><input aria-label="Toggle navigation of ersilia.publish package" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="ersilia.publish.test.html">ersilia.publish.test package</a><input aria-label="Toggle navigation of ersilia.publish.test package" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="ersilia.publish.test.services.html">ersilia.publish.test.services package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.serve.html">ersilia.serve package</a><input aria-label="Toggle navigation of ersilia.serve package" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.serve.environment.html">ersilia.serve.environment package</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.setup.html">ersilia.setup package</a><input aria-label="Toggle navigation of ersilia.setup package" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.setup.requirements.html">ersilia.setup.requirements package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.setup.utils.html">ersilia.setup.utils package</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">ersilia.store package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ersilia.tools.html">ersilia.tools package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="ersilia.utils.html">ersilia.utils package</a><input aria-label="Toggle navigation of ersilia.utils package" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.utils.exceptions_utils.html">ersilia.utils.exceptions_utils package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.utils.identifiers.html">ersilia.utils.identifiers package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ersilia.utils.supp.html">ersilia.utils.supp package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/source/autodoc/ersilia.store.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="ersilia-store-package">
+<h1>ersilia.store package<a class="headerlink" href="#ersilia-store-package" title="Link to this heading">¶</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-ersilia.store.api">
+<span id="ersilia-store-api-module"></span><h2>ersilia.store.api module<a class="headerlink" href="#module-ersilia.store.api" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.api.InferenceStoreApi">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.api.</span></span><span class="sig-name descname"><span class="pre">InferenceStoreApi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'cloud-cache-only'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">click_iface</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ersilia.store.utils.ClickInterface" title="ersilia.store.utils.ClickInterface"><span class="pre">ClickInterface</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_client</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ersilia.store.utils.ApiClient" title="ersilia.store.utils.ApiClient"><span class="pre">ApiClient</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_manager</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#ersilia.store.utils.FileManager" title="ersilia.store.utils.FileManager"><span class="pre">FileManager</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/api.html#InferenceStoreApi"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.api.InferenceStoreApi" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="ersilia.core.html#ersilia.core.base.ErsiliaBase" title="ersilia.core.base.ErsiliaBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ErsiliaBase</span></code></a></p>
+<p>Synchronous client for the Inference Store API orchestrating end-to-end batch cloud precalculation fetcher.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_id</strong> (<em>str</em>) – Identifier of the model to query.</p></li>
+<li><p><strong>output</strong> (<em>str</em><em>, </em><em>optional</em>) – Path to save the merged CSV (default is “&lt;model_id&gt;_precalc.csv”).</p></li>
+<li><p><strong>n_samples</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of samples to retrieve (default is -1 for all available).</p></li>
+<li><p><strong>output_source</strong> (<a class="reference internal" href="#ersilia.store.utils.OutputSource" title="ersilia.store.utils.OutputSource"><em>OutputSource</em></a><em>, </em><em>optional</em>) – Source of input data (default is OutputSource.CLOUD_ONLY).</p></li>
+<li><p><strong>click_iface</strong> (<a class="reference internal" href="#ersilia.store.utils.ClickInterface" title="ersilia.store.utils.ClickInterface"><em>ClickInterface</em></a><em>, </em><em>optional</em>) – CLI helper instance for styled output (default creates new one).</p></li>
+<li><p><strong>api_client</strong> (<a class="reference internal" href="#ersilia.store.utils.ApiClient" title="ersilia.store.utils.ApiClient"><em>ApiClient</em></a><em>, </em><em>optional</em>) – HTTP client for API interactions (default creates new one).</p></li>
+<li><p><strong>file_manager</strong> (<a class="reference internal" href="#ersilia.store.utils.FileManager" title="ersilia.store.utils.FileManager"><em>FileManager</em></a><em>, </em><em>optional</em>) – File operations helper (default creates new one).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.api.InferenceStoreApi.get_precalculations">
+<span class="sig-name descname"><span class="pre">get_precalculations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../_modules/ersilia/store/api.html#InferenceStoreApi.get_precalculations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.api.InferenceStoreApi.get_precalculations" title="Link to this definition">¶</a></dt>
+<dd><p>Execute full inference workflow: upload inputs, submit job, poll status,
+retrieve result shards, and merge them into a single CSV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputs</strong> (<em>list</em>) – List of input records to process.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>File path to the merged CSV containing inference results.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If the job fails, no shards are returned, or polling times out.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ersilia.store.dump">
+<span id="ersilia-store-dump-module"></span><h2>ersilia.store.dump module<a class="headerlink" href="#module-ersilia.store.dump" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.dump.</span></span><span class="sig-name descname"><span class="pre">DumpLocalCache</span></span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.cache_missing_results">
+<span class="sig-name descname"><span class="pre">cache_missing_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing_inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">computed_results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.cache_missing_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.cache_missing_results" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.conn_redis">
+<span class="sig-name descname"><span class="pre">conn_redis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.conn_redis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.conn_redis" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.fetch_all_cached">
+<span class="sig-name descname"><span class="pre">fetch_all_cached</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cols</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.fetch_all_cached"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.fetch_all_cached" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.fetch_cached_results">
+<span class="sig-name descname"><span class="pre">fetch_cached_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dim</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.fetch_cached_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.fetch_cached_results" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.fetch_or_cache_header">
+<span class="sig-name descname"><span class="pre">fetch_or_cache_header</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">computed_headers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.fetch_or_cache_header"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.fetch_or_cache_header" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.generate_redis_key">
+<span class="sig-name descname"><span class="pre">generate_redis_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_string</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.generate_redis_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.generate_redis_key" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.get_cached">
+<span class="sig-name descname"><span class="pre">get_cached</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">computed_headers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.get_cached"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.get_cached" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.init_redis">
+<span class="sig-name descname"><span class="pre">init_redis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.init_redis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.init_redis" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.list_cached_inputs">
+<span class="sig-name descname"><span class="pre">list_cached_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.list_cached_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.list_cached_inputs" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.make_hashable">
+<span class="sig-name descname"><span class="pre">make_hashable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.make_hashable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.make_hashable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.dump.DumpLocalCache.orient_to_json">
+<span class="sig-name descname"><span class="pre">orient_to_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orient</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/dump.html#DumpLocalCache.orient_to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.dump.DumpLocalCache.orient_to_json" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ersilia.store.isaura">
+<span id="ersilia-store-isaura-module"></span><h2>ersilia.store.isaura module<a class="headerlink" href="#module-ersilia.store.isaura" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.isaura.IsauraStore">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.isaura.</span></span><span class="sig-name descname"><span class="pre">IsauraStore</span></span><a class="reference internal" href="../../_modules/ersilia/store/isaura.html#IsauraStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.isaura.IsauraStore" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.isaura.IsauraStore.check">
+<span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/isaura.html#IsauraStore.check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.isaura.IsauraStore.check" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.isaura.IsauraStore.get_bucket_records">
+<span class="sig-name descname"><span class="pre">get_bucket_records</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bucket</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/isaura.html#IsauraStore.get_bucket_records"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.isaura.IsauraStore.get_bucket_records" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.isaura.IsauraStore.is_installed">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_installed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/isaura.html#IsauraStore.is_installed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.isaura.IsauraStore.is_installed" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.isaura.IsauraStore.latest_version">
+<span class="sig-name descname"><span class="pre">latest_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bucket</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/isaura.html#IsauraStore.latest_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.isaura.IsauraStore.latest_version" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.isaura.IsauraStore.read">
+<span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/isaura.html#IsauraStore.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.isaura.IsauraStore.read" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.isaura.IsauraStore.resolve_default_bucket">
+<span class="sig-name descname"><span class="pre">resolve_default_bucket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">access</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/isaura.html#IsauraStore.resolve_default_bucket"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.isaura.IsauraStore.resolve_default_bucket" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.isaura.IsauraStore.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/isaura.html#IsauraStore.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.isaura.IsauraStore.write" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ersilia.store.utils">
+<span id="ersilia-store-utils-module"></span><h2>ersilia.store.utils module<a class="headerlink" href="#module-ersilia.store.utils" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.ApiClient">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">ApiClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3600</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ApiClient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ApiClient" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>HTTP client wrapper for JSON-based and streaming API requests.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_url</strong> (<em>str</em><em>, </em><em>optional</em>) – Base URL for all HTTP requests.</p></li>
+<li><p><strong>timeout</strong> (<em>int</em><em>, </em><em>optional</em>) – Default timeout in seconds for HTTP requests.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.ApiClient.download_stream">
+<span class="sig-name descname"><span class="pre">download_stream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunk_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">65536</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ApiClient.download_stream"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ApiClient.download_stream" title="Link to this definition">¶</a></dt>
+<dd><p>Stream binary data from a URL in configurable chunk sizes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<em>str</em>) – URL to download data from.</p></li>
+<li><p><strong>chunk_size</strong> (<em>int</em><em>, </em><em>optional</em>) – Size of each chunk in bytes (default is 65536).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bytes</em> – Chunks of data from the response.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.ApiClient.get_json">
+<span class="sig-name descname"><span class="pre">get_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">endpoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ApiClient.get_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ApiClient.get_json" title="Link to this definition">¶</a></dt>
+<dd><p>Perform a GET request and return parsed JSON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>endpoint</strong> (<em>str</em>) – API endpoint path (appended to base_url).</p></li>
+<li><p><strong>params</strong> (<em>dict</em><em>, </em><em>optional</em>) – Query parameters for the request.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Parsed JSON response.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.ApiClient.head">
+<span class="sig-name descname"><span class="pre">head</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ApiClient.head"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ApiClient.head" title="Link to this definition">¶</a></dt>
+<dd><p>Perform a HEAD request and return response headers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>url</strong> (<em>str</em>) – Full URL to send HEAD request to.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Response headers.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>requests.structures.CaseInsensitiveDict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.ApiClient.post_json">
+<span class="sig-name descname"><span class="pre">post_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">endpoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ApiClient.post_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ApiClient.post_json" title="Link to this definition">¶</a></dt>
+<dd><p>Perform a POST request with JSON payload and return parsed JSON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>endpoint</strong> (<em>str</em>) – API endpoint path (appended to base_url).</p></li>
+<li><p><strong>json</strong> (<em>dict</em><em>, </em><em>optional</em>) – JSON payload to send.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Parsed JSON response.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.ClickInterface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">ClickInterface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colourize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ClickInterface"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ClickInterface" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Interactive CLI helper for styled console output and progress bars.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>colourize</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to enable ANSI styling in output (default is True).</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.ClickInterface.echo">
+<span class="sig-name descname"><span class="pre">echo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blink</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ClickInterface.echo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ClickInterface.echo" title="Link to this definition">¶</a></dt>
+<dd><p>Print a styled message with optional colors and text effects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>) – The text to display.</p></li>
+<li><p><strong>fg</strong> (<em>str</em><em>, </em><em>optional</em>) – Foreground color name or code.</p></li>
+<li><p><strong>bg</strong> (<em>str</em><em>, </em><em>optional</em>) – Background color name or code.</p></li>
+<li><p><strong>bold</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to use bold text.</p></li>
+<li><p><strong>blink</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to use blinking text.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.ClickInterface.progress_bar">
+<span class="sig-name descname"><span class="pre">progress_bar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">total</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ClickInterface.progress_bar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ClickInterface.progress_bar" title="Link to this definition">¶</a></dt>
+<dd><p>Create and return a progress bar instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>total</strong> (<em>int</em>) – Total count for the progress bar.</p></li>
+<li><p><strong>**kwargs</strong> – Additional keyword arguments passed to tqdm.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured progress bar.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tqdm.tqdm</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.FileManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">FileManager</span></span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#FileManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.FileManager" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Utility class for temporary CSV creation, S3 uploads, and merging result shards.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.FileManager.create_temp_csv">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create_temp_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">records</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_adapter</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#FileManager.create_temp_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.FileManager.create_temp_csv" title="Link to this definition">¶</a></dt>
+<dd><p>Write records to a temporary CSV file via a GenericInputAdapter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>records</strong> (<em>list</em>) – Iterable of input records to write.</p></li>
+<li><p><strong>input_adapter</strong> (<a class="reference internal" href="ersilia.io.html#ersilia.io.input.GenericInputAdapter" title="ersilia.io.input.GenericInputAdapter"><em>GenericInputAdapter</em></a>) – Adapter that yields dicts with ‘input’ key.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path of the created temporary CSV file.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.FileManager.merge_shards">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">merge_shards</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shards</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">downloader</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_cache_csv_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#FileManager.merge_shards"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.FileManager.merge_shards" title="Link to this definition">¶</a></dt>
+<dd><p>Download, decompress, and concatenate multiple CSV shards into a single file.
+If <cite>input_list</cite> is non-empty, reorder the rows to match its order;
+otherwise, just merge them sequentially.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.FileManager.upload_to_s3">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">upload_to_s3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">presigned_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#FileManager.upload_to_s3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.FileManager.upload_to_s3" title="Link to this definition">¶</a></dt>
+<dd><p>Upload a local file to S3 using provided presigned URL and form fields.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>presigned_info</strong> (<em>dict</em>) – Contains ‘url’ and optional ‘fields’ for multipart upload.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em>) – Local path of the file to upload.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.InferenceStoreMessage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">InferenceStoreMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#InferenceStoreMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.InferenceStoreMessage" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base class for inference store messages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_id</strong> (<em>str</em>) – The ID of the model for which the message is being generated.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.JobStatus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">JobStatus</span></span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#JobStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.JobStatus" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to define job completetion status.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.JobStatus.FAILED">
+<span class="sig-name descname"><span class="pre">FAILED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'FAILED'</span></span><a class="headerlink" href="#ersilia.store.utils.JobStatus.FAILED" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.JobStatus.PENDING">
+<span class="sig-name descname"><span class="pre">PENDING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PENDING'</span></span><a class="headerlink" href="#ersilia.store.utils.JobStatus.PENDING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.JobStatus.RUNNING">
+<span class="sig-name descname"><span class="pre">RUNNING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'RUNNING'</span></span><a class="headerlink" href="#ersilia.store.utils.JobStatus.RUNNING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.JobStatus.SUCCEEDED">
+<span class="sig-name descname"><span class="pre">SUCCEEDED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SUCCEEDED'</span></span><a class="headerlink" href="#ersilia.store.utils.JobStatus.SUCCEEDED" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.ModelNotInStore">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">ModelNotInStore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ModelNotInStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ModelNotInStore" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ersilia.store.utils.InferenceStoreMessage" title="ersilia.store.utils.InferenceStoreMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">InferenceStoreMessage</span></code></a></p>
+<p>Message class for models not found in the inference store.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_id</strong> (<em>str</em>) – The ID of the model that is not found.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.ModelNotInStore.echo">
+<span class="sig-name descname"><span class="pre">echo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#ModelNotInStore.echo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.ModelNotInStore.echo" title="Link to this definition">¶</a></dt>
+<dd><p>Echo the message for model not found in inference store.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">OutputSource</span></span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#OutputSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.OutputSource" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to define output source options.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.ALL">
+<span class="sig-name descname"><span class="pre">ALL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['local-cache-only',</span> <span class="pre">'cloud-cache-only']</span></span><a class="headerlink" href="#ersilia.store.utils.OutputSource.ALL" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.CACHE_ONLY">
+<span class="sig-name descname"><span class="pre">CACHE_ONLY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cache-only'</span></span><a class="headerlink" href="#ersilia.store.utils.OutputSource.CACHE_ONLY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.CLOUD">
+<span class="sig-name descname"><span class="pre">CLOUD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cloud-cache'</span></span><a class="headerlink" href="#ersilia.store.utils.OutputSource.CLOUD" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.CLOUD_ONLY">
+<span class="sig-name descname"><span class="pre">CLOUD_ONLY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cloud-cache-only'</span></span><a class="headerlink" href="#ersilia.store.utils.OutputSource.CLOUD_ONLY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.LOCAL">
+<span class="sig-name descname"><span class="pre">LOCAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'local-cache'</span></span><a class="headerlink" href="#ersilia.store.utils.OutputSource.LOCAL" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.LOCAL_ONLY">
+<span class="sig-name descname"><span class="pre">LOCAL_ONLY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'local-cache-only'</span></span><a class="headerlink" href="#ersilia.store.utils.OutputSource.LOCAL_ONLY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.is_cloud">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_cloud</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">option</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#OutputSource.is_cloud"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.OutputSource.is_cloud" title="Link to this definition">¶</a></dt>
+<dd><p>Check if the option is cloud.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>option</strong> (<em>str</em>) – The option to check.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the option is cloud, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.is_local">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">option</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#OutputSource.is_local"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.OutputSource.is_local" title="Link to this definition">¶</a></dt>
+<dd><p>Check if the option is local.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>option</strong> (<em>str</em>) – The option to check.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the option is local, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.OutputSource.is_precalculation_enabled">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_precalculation_enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">option</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#OutputSource.is_precalculation_enabled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.OutputSource.is_precalculation_enabled" title="Link to this definition">¶</a></dt>
+<dd><p>Check if the option is cloud.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>option</strong> (<em>str</em>) – The option to check.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the option is cloud, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.PrecalculationsInStore">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">PrecalculationsInStore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_url</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#PrecalculationsInStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.PrecalculationsInStore" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ersilia.store.utils.InferenceStoreMessage" title="ersilia.store.utils.InferenceStoreMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">InferenceStoreMessage</span></code></a></p>
+<p>Message class for precalculations found in the inference store.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_id</strong> (<em>str</em>) – The ID of the model for which precalculations are found.</p></li>
+<li><p><strong>output_url</strong> (<em>str</em>) – The URL where the precalculations can be downloaded.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.PrecalculationsInStore.echo">
+<span class="sig-name descname"><span class="pre">echo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#PrecalculationsInStore.echo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.PrecalculationsInStore.echo" title="Link to this definition">¶</a></dt>
+<dd><p>Echo the message for precalculations available for download.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>output_url</strong> (<em>str</em>) – The URL for downloading the precalculations.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ersilia.store.utils.PrecalculationsNotInStore">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">PrecalculationsNotInStore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#PrecalculationsNotInStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.PrecalculationsNotInStore" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ersilia.store.utils.InferenceStoreMessage" title="ersilia.store.utils.InferenceStoreMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">InferenceStoreMessage</span></code></a></p>
+<p>Message class for precalculations not found in the inference store.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_id</strong> (<em>str</em>) – The ID of the model for which precalculations are not found.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ersilia.store.utils.PrecalculationsNotInStore.echo">
+<span class="sig-name descname"><span class="pre">echo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#PrecalculationsNotInStore.echo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.PrecalculationsNotInStore.echo" title="Link to this definition">¶</a></dt>
+<dd><p>Echo the message for precalculations not found in inference store.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.delete_file_upon_upload">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">delete_file_upon_upload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response_code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#delete_file_upon_upload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.delete_file_upon_upload" title="Link to this definition">¶</a></dt>
+<dd><p>Delete the file upon successful upload.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>response_code</strong> (<em>int</em>) – The HTTP response code from the upload request.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em>) – The path of the file to delete.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_exceptions">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_exceptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'white'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_exceptions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_exceptions" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_found_shards">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_found_shards</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_found_shards"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_found_shards" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_intro">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_intro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_intro"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_intro" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_job_submitted">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_job_submitted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_job_submitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_job_submitted" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_job_succeeded">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_job_succeeded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_job_succeeded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_job_succeeded" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_local_fetched_cache_size">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_local_fetched_cache_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">none_count</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_local_fetched_cache_size"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_local_fetched_cache_size" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_local_only_empty_cache">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_local_only_empty_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_local_only_empty_cache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_local_only_empty_cache" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_local_sample_warning_">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_local_sample_warning_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_local_sample_warning_"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_local_sample_warning_" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_merged_saved">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_merged_saved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_merged_saved"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_merged_saved" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_redis_fetched_missed">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_redis_fetched_missed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size_res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size_missing</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_redis_fetched_missed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_redis_fetched_missed" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_redis_file_saved">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_redis_file_saved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_redis_file_saved"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_redis_file_saved" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_redis_job_submitted">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_redis_job_submitted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_redis_job_submitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_redis_job_submitted" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_redis_local_completed">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_redis_local_completed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_redis_local_completed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_redis_local_completed" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_redis_null_output">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_redis_null_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_redis_null_output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_redis_null_output" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_small_sample_warning">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_small_sample_warning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_small_sample_warning"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_small_sample_warning" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_status">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_status" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_submitting_job">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_submitting_job</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_submitting_job"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_submitting_job" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_sys_exited">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_sys_exited</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_sys_exited"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_sys_exited" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_upload_complete">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_upload_complete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_upload_complete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_upload_complete" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.echo_uploading_inputs">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">echo_uploading_inputs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">click_iface</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#echo_uploading_inputs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.echo_uploading_inputs" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.log_prefix">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">log_prefix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#log_prefix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.log_prefix" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.merge_csvs_stdlib">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">merge_csvs_stdlib</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#merge_csvs_stdlib"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.merge_csvs_stdlib" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ersilia.store.utils.store_has_model">
+<span class="sig-prename descclassname"><span class="pre">ersilia.store.utils.</span></span><span class="sig-name descname"><span class="pre">store_has_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../../_modules/ersilia/store/utils.html#store_has_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ersilia.store.utils.store_has_model" title="Link to this definition">¶</a></dt>
+<dd><p>Check if the model exists in the inference store.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model_id</strong> (<em>str</em>) – The ID of the model to check.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the model exists in the store, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-ersilia.store">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-ersilia.store" title="Link to this heading">¶</a></h2>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="ersilia.tools.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">ersilia.tools package</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ersilia.setup.utils.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">ersilia.setup.utils package</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Ersilia Open Source Initiative
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">ersilia.store package</a><ul>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-ersilia.store.api">ersilia.store.api module</a><ul>
+<li><a class="reference internal" href="#ersilia.store.api.InferenceStoreApi"><code class="docutils literal notranslate"><span class="pre">InferenceStoreApi</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.api.InferenceStoreApi.get_precalculations"><code class="docutils literal notranslate"><span class="pre">InferenceStoreApi.get_precalculations()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-ersilia.store.dump">ersilia.store.dump module</a><ul>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.cache_missing_results"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.cache_missing_results()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.conn_redis"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.conn_redis()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.fetch_all_cached"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.fetch_all_cached()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.fetch_cached_results"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.fetch_cached_results()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.fetch_or_cache_header"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.fetch_or_cache_header()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.generate_redis_key"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.generate_redis_key()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.get_cached"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.get_cached()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.init_redis"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.init_redis()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.list_cached_inputs"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.list_cached_inputs()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.make_hashable"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.make_hashable()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.dump.DumpLocalCache.orient_to_json"><code class="docutils literal notranslate"><span class="pre">DumpLocalCache.orient_to_json()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-ersilia.store.isaura">ersilia.store.isaura module</a><ul>
+<li><a class="reference internal" href="#ersilia.store.isaura.IsauraStore"><code class="docutils literal notranslate"><span class="pre">IsauraStore</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.isaura.IsauraStore.check"><code class="docutils literal notranslate"><span class="pre">IsauraStore.check()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.isaura.IsauraStore.get_bucket_records"><code class="docutils literal notranslate"><span class="pre">IsauraStore.get_bucket_records()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.isaura.IsauraStore.is_installed"><code class="docutils literal notranslate"><span class="pre">IsauraStore.is_installed()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.isaura.IsauraStore.latest_version"><code class="docutils literal notranslate"><span class="pre">IsauraStore.latest_version()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.isaura.IsauraStore.read"><code class="docutils literal notranslate"><span class="pre">IsauraStore.read()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.isaura.IsauraStore.resolve_default_bucket"><code class="docutils literal notranslate"><span class="pre">IsauraStore.resolve_default_bucket()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.isaura.IsauraStore.write"><code class="docutils literal notranslate"><span class="pre">IsauraStore.write()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-ersilia.store.utils">ersilia.store.utils module</a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.ApiClient"><code class="docutils literal notranslate"><span class="pre">ApiClient</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.ApiClient.download_stream"><code class="docutils literal notranslate"><span class="pre">ApiClient.download_stream()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.ApiClient.get_json"><code class="docutils literal notranslate"><span class="pre">ApiClient.get_json()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.ApiClient.head"><code class="docutils literal notranslate"><span class="pre">ApiClient.head()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.ApiClient.post_json"><code class="docutils literal notranslate"><span class="pre">ApiClient.post_json()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ersilia.store.utils.ClickInterface"><code class="docutils literal notranslate"><span class="pre">ClickInterface</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.ClickInterface.echo"><code class="docutils literal notranslate"><span class="pre">ClickInterface.echo()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.ClickInterface.progress_bar"><code class="docutils literal notranslate"><span class="pre">ClickInterface.progress_bar()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ersilia.store.utils.FileManager"><code class="docutils literal notranslate"><span class="pre">FileManager</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.FileManager.create_temp_csv"><code class="docutils literal notranslate"><span class="pre">FileManager.create_temp_csv()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.FileManager.merge_shards"><code class="docutils literal notranslate"><span class="pre">FileManager.merge_shards()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.FileManager.upload_to_s3"><code class="docutils literal notranslate"><span class="pre">FileManager.upload_to_s3()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ersilia.store.utils.InferenceStoreMessage"><code class="docutils literal notranslate"><span class="pre">InferenceStoreMessage</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.JobStatus"><code class="docutils literal notranslate"><span class="pre">JobStatus</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.JobStatus.FAILED"><code class="docutils literal notranslate"><span class="pre">JobStatus.FAILED</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.JobStatus.PENDING"><code class="docutils literal notranslate"><span class="pre">JobStatus.PENDING</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.JobStatus.RUNNING"><code class="docutils literal notranslate"><span class="pre">JobStatus.RUNNING</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.JobStatus.SUCCEEDED"><code class="docutils literal notranslate"><span class="pre">JobStatus.SUCCEEDED</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ersilia.store.utils.ModelNotInStore"><code class="docutils literal notranslate"><span class="pre">ModelNotInStore</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.ModelNotInStore.echo"><code class="docutils literal notranslate"><span class="pre">ModelNotInStore.echo()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource"><code class="docutils literal notranslate"><span class="pre">OutputSource</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.ALL"><code class="docutils literal notranslate"><span class="pre">OutputSource.ALL</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.CACHE_ONLY"><code class="docutils literal notranslate"><span class="pre">OutputSource.CACHE_ONLY</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.CLOUD"><code class="docutils literal notranslate"><span class="pre">OutputSource.CLOUD</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.CLOUD_ONLY"><code class="docutils literal notranslate"><span class="pre">OutputSource.CLOUD_ONLY</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.LOCAL"><code class="docutils literal notranslate"><span class="pre">OutputSource.LOCAL</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.LOCAL_ONLY"><code class="docutils literal notranslate"><span class="pre">OutputSource.LOCAL_ONLY</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.is_cloud"><code class="docutils literal notranslate"><span class="pre">OutputSource.is_cloud()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.is_local"><code class="docutils literal notranslate"><span class="pre">OutputSource.is_local()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.OutputSource.is_precalculation_enabled"><code class="docutils literal notranslate"><span class="pre">OutputSource.is_precalculation_enabled()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ersilia.store.utils.PrecalculationsInStore"><code class="docutils literal notranslate"><span class="pre">PrecalculationsInStore</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.PrecalculationsInStore.echo"><code class="docutils literal notranslate"><span class="pre">PrecalculationsInStore.echo()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ersilia.store.utils.PrecalculationsNotInStore"><code class="docutils literal notranslate"><span class="pre">PrecalculationsNotInStore</span></code></a><ul>
+<li><a class="reference internal" href="#ersilia.store.utils.PrecalculationsNotInStore.echo"><code class="docutils literal notranslate"><span class="pre">PrecalculationsNotInStore.echo()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ersilia.store.utils.delete_file_upon_upload"><code class="docutils literal notranslate"><span class="pre">delete_file_upon_upload()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_exceptions"><code class="docutils literal notranslate"><span class="pre">echo_exceptions()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_found_shards"><code class="docutils literal notranslate"><span class="pre">echo_found_shards()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_intro"><code class="docutils literal notranslate"><span class="pre">echo_intro()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_job_submitted"><code class="docutils literal notranslate"><span class="pre">echo_job_submitted()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_job_succeeded"><code class="docutils literal notranslate"><span class="pre">echo_job_succeeded()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_local_fetched_cache_size"><code class="docutils literal notranslate"><span class="pre">echo_local_fetched_cache_size()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_local_only_empty_cache"><code class="docutils literal notranslate"><span class="pre">echo_local_only_empty_cache()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_local_sample_warning_"><code class="docutils literal notranslate"><span class="pre">echo_local_sample_warning_()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_merged_saved"><code class="docutils literal notranslate"><span class="pre">echo_merged_saved()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_redis_fetched_missed"><code class="docutils literal notranslate"><span class="pre">echo_redis_fetched_missed()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_redis_file_saved"><code class="docutils literal notranslate"><span class="pre">echo_redis_file_saved()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_redis_job_submitted"><code class="docutils literal notranslate"><span class="pre">echo_redis_job_submitted()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_redis_local_completed"><code class="docutils literal notranslate"><span class="pre">echo_redis_local_completed()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_redis_null_output"><code class="docutils literal notranslate"><span class="pre">echo_redis_null_output()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_small_sample_warning"><code class="docutils literal notranslate"><span class="pre">echo_small_sample_warning()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_status"><code class="docutils literal notranslate"><span class="pre">echo_status()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_submitting_job"><code class="docutils literal notranslate"><span class="pre">echo_submitting_job()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_sys_exited"><code class="docutils literal notranslate"><span class="pre">echo_sys_exited()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_upload_complete"><code class="docutils literal notranslate"><span class="pre">echo_upload_complete()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.echo_uploading_inputs"><code class="docutils literal notranslate"><span class="pre">echo_uploading_inputs()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.log_prefix"><code class="docutils literal notranslate"><span class="pre">log_prefix()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.merge_csvs_stdlib"><code class="docutils literal notranslate"><span class="pre">merge_csvs_stdlib()</span></code></a></li>
+<li><a class="reference internal" href="#ersilia.store.utils.store_has_model"><code class="docutils literal notranslate"><span class="pre">store_has_model()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-ersilia.store">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

@@ -1,0 +1,45 @@
+ersilia.store package
+=====================
+
+Submodules
+----------
+
+ersilia.store.api module
+------------------------
+
+.. automodule:: ersilia.store.api
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+ersilia.store.dump module
+-------------------------
+
+.. automodule:: ersilia.store.dump
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+ersilia.store.isaura module
+---------------------------
+
+.. automodule:: ersilia.store.isaura
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+ersilia.store.utils module
+--------------------------
+
+.. automodule:: ersilia.store.utils
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: ersilia.store
+   :members:
+   :show-inheritance:
+   :undoc-members:
