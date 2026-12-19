@@ -6,6 +6,7 @@ import numpy as np
 import os
 import random
 import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -1443,6 +1444,180 @@ class CheckService:
                 Checks.ROBUSTNESS_TEST.value,
                 detail,
                 str(STATUS_CONFIGS.FAILED),
+            )
+        ]
+
+    def _write_solo_input(self, header, row, path):
+        with open(path, "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(header)
+            writer.writerow(row)
+
+    def _find_row_for_input(self, rows, molecule, input_column):
+        if input_column is not None:
+            for row in rows:
+                if row.get(input_column) == molecule:
+                    return row
+        return None
+
+    def _output_cells_match(self, value1, value2):
+        if value1 is None:
+            value1 = ""
+        if value2 is None:
+            value2 = ""
+        if value1 == value2:
+            return True
+        if self._is_invalid_value(value1) and self._is_invalid_value(value2):
+            return True
+        try:
+            num1 = float(value1)
+            num2 = float(value2)
+        except (TypeError, ValueError):
+            return False
+        if math.isnan(num1) and math.isnan(num2):
+            return True
+        return math.isclose(num1, num2, rel_tol=1e-4, abs_tol=1e-4)
+
+    def check_batch_independence(self, run_example, run_model):
+        """
+        Check that a molecule's prediction does not depend on the batch.
+
+        A few example molecules are run alone (one input per run) and together
+        in the mixed example batch. Each molecule's output rows are compared.
+        A model that fills missing features from the input batch, or fits an
+        imputer or scaler on the inputs at prediction time, gives different
+        values for the same molecule and fails this check.
+
+        Parameters
+        ----------
+        run_example : callable
+            Not used. Kept for a common check signature.
+        run_model : callable
+            run_model(inputs, output, batch) -> result
+        """
+        self.logger.debug("Checking predictions do not depend on the batch...")
+        input_path = self.get_inputs(types="csv")
+        if not input_path or not os.path.exists(input_path):
+            return [
+                (
+                    Checks.BATCH_INDEPENDENCE.value,
+                    "Example input file not found",
+                    str(STATUS_CONFIGS.FAILED),
+                )
+            ]
+
+        with open(input_path, newline="") as f:
+            rows = list(csv.reader(f))
+        if len(rows) < 2 or not rows[0]:
+            return [
+                (
+                    Checks.BATCH_INDEPENDENCE.value,
+                    "Not enough example inputs to compare alone and in a batch",
+                    str(STATUS_CONFIGS.SKIPPED),
+                )
+            ]
+
+        header = rows[0]
+        data_rows = [row for row in rows[1:] if row]
+        if len(data_rows) < 2:
+            return [
+                (
+                    Checks.BATCH_INDEPENDENCE.value,
+                    "At least two example inputs are needed to compare alone and in a batch",
+                    str(STATUS_CONFIGS.SKIPPED),
+                )
+            ]
+        sample_rows = data_rows[: min(Options.NUM_SAMPLES.value, len(data_rows))]
+
+        batch_output = Options.BATCH_OUTPUT_CSV.value
+        if os.path.exists(batch_output):
+            os.remove(batch_output)
+        try:
+            run_model(inputs=input_path, output=batch_output, batch=100)
+        except Exception as e:
+            return [
+                (
+                    Checks.BATCH_INDEPENDENCE.value,
+                    f"Batch run failed: {e}",
+                    str(STATUS_CONFIGS.FAILED),
+                )
+            ]
+        if not os.path.exists(batch_output):
+            return [
+                (
+                    Checks.BATCH_INDEPENDENCE.value,
+                    "Output file not generated for the mixed batch run",
+                    str(STATUS_CONFIGS.FAILED),
+                )
+            ]
+        with open(batch_output, newline="") as f:
+            reader = csv.DictReader(f)
+            batch_fieldnames = reader.fieldnames or []
+            batch_rows = [row for row in reader]
+        input_column = (
+            "input"
+            if "input" in batch_fieldnames
+            else "smiles"
+            if "smiles" in batch_fieldnames
+            else None
+        )
+        ignored_columns = {"key", "input"}
+        output_columns = [c for c in batch_fieldnames if c not in ignored_columns]
+
+        mismatches = []
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            for idx, sample_row in enumerate(sample_rows):
+                molecule = sample_row[0]
+                solo_input = os.path.join(tmp_dir, f"solo_input_{idx}.csv")
+                solo_output = os.path.join(tmp_dir, f"solo_output_{idx}.csv")
+                self._write_solo_input(header, sample_row, solo_input)
+                try:
+                    run_model(inputs=solo_input, output=solo_output, batch=100)
+                except Exception as e:
+                    mismatches.append(f"{molecule}: solo run failed: {e}")
+                    continue
+                if not os.path.exists(solo_output):
+                    mismatches.append(f"{molecule}: output not generated for solo run")
+                    continue
+                with open(solo_output, newline="") as f:
+                    reader = csv.DictReader(f)
+                    solo_rows = [row for row in reader]
+                solo_row = self._find_row_for_input(solo_rows, molecule, input_column)
+                if solo_row is None and solo_rows:
+                    solo_row = solo_rows[0]
+                batch_row = self._find_row_for_input(batch_rows, molecule, input_column)
+                if batch_row is None and idx < len(batch_rows):
+                    batch_row = batch_rows[idx]
+                if solo_row is None or batch_row is None:
+                    mismatches.append(f"{molecule}: missing output row")
+                    continue
+                columns = list(output_columns)
+                for column in solo_row.keys():
+                    if column not in ignored_columns and column not in columns:
+                        columns.append(column)
+                for column in columns:
+                    if not self._output_cells_match(
+                        solo_row.get(column), batch_row.get(column)
+                    ):
+                        mismatches.append(
+                            f"{molecule} column '{column}': solo={solo_row.get(column)!r} batch={batch_row.get(column)!r}"
+                        )
+                        break
+
+        if mismatches:
+            self.logger.error("Model predictions change with the batch")
+            return [
+                (
+                    Checks.BATCH_INDEPENDENCE.value,
+                    f"Predictions change with the batch: {mismatches[:3]}",
+                    str(STATUS_CONFIGS.FAILED),
+                )
+            ]
+        return [
+            (
+                Checks.BATCH_INDEPENDENCE.value,
+                "Predictions do not depend on the batch",
+                str(STATUS_CONFIGS.PASSED),
             )
         ]
 

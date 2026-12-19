@@ -1039,7 +1039,12 @@ class RunnerService:
                     Checks.MODEL_CONSISTENCY.value,
                     "Skipped for Online source or Varible output consistency",
                     str(STATUS_CONFIGS.SKIPPED),
-                )
+                ),
+                (
+                    Checks.BATCH_INDEPENDENCE.value,
+                    "Skipped for Online source or Varible output consistency",
+                    str(STATUS_CONFIGS.SKIPPED),
+                ),
             ]
             results.append(
                 self._generate_table_from_check(TableType.SHALLOW_CHECK_SUMMARY, row1)
@@ -1097,6 +1102,11 @@ class RunnerService:
         results = []
         results.extend(
             self.checkup_service.check_consistent_output(
+                self.run_example, self.run_model
+            )
+        )
+        results.extend(
+            self.checkup_service.check_batch_independence(
                 self.run_example, self.run_model
             )
         )
